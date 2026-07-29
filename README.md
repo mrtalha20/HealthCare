@@ -115,54 +115,5 @@ tests/
     └── i18n.test.ts                   Translation lookup, fallback, interpolation
 ```
 
----
 
-## Key architectural decisions
 
-### Offline-first, not offline-fallback
-Every write goes to IndexedDB (Dexie) first and returns immediately. The
-server sync happens in the background. A patient in a dead zone sees
-"saved" instantly rather than a spinner or error.
-
-### Rule-based intent parsing, not NLP
-`intentParser.ts` uses regex + keyword matching. Zero external API calls,
-works offline, fully deterministic, debuggable by reading the code.
-The output is always predictable — which matters when a misparse could
-silently log the wrong blood pressure reading.
-
-### Plain language first, numbers second
-`MetricCard` shows the headline sentence ("Your blood pressure is slightly
-high") before the number, and the number before any graph. That's the
-reverse of every standard charting library default, and deliberately so.
-
-### Permissions enforced at the query layer
-`assertCaregiverAccess` is called before any patient data is fetched in
-caregiver routes — not after, not in a conditional render. A caregiver
-guessing a patient ID in the URL gets a 404, not partially-visible data.
-
-### Accessibility applied before first paint
-The root `layout.tsx` fetches the user's `fontSizeScale` and `highContrast`
-preference server-side and applies them as inline style / HTML class before
-the document is sent. No client-side flash-of-wrong-theme.
-
----
-
-## Running tests
-
-```bash
-npm test                    # unit tests (vitest)
-npm run test:e2e            # e2e (Playwright, requires npm run build first)
-```
-
----
-
-## What's intentionally not included
-
-- **SMS/push notifications** — the alerts feed works in-app. Wiring Twilio
-  requires an external account and BAA consideration; left as a clear
-  extension point rather than a fake stub.
-- **HIPAA compliance** — the architecture is disciplined (audit logs,
-  encryption-ready, minimal data exposure) but a production health app
-  needs a formal compliance review and BAA with any cloud provider.
-- **Device/wearable sync** — `MetricSource.DEVICE` exists in the schema
-  for future Fitbit/Apple Health integration via their OAuth APIs.
