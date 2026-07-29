@@ -1,0 +1,130 @@
+// Prisma schema — SQLite for MVP. Swap datasource to Postgres/Turso later
+// without touching application code (that's the point of using an ORM here).
+// Note: SQLite does not support native enums; values are stored as String
+// and validated at the application layer (Zod).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Role: PATIENT | CAREGIVER | ADMIN
+// MetricType: BLOOD_PRESSURE | BLOOD_SUGAR | WEIGHT | HEART_RATE | MOOD | MEDICATION_TAKEN | TEMPERATURE | OXYGEN_SATURATION
+// MetricSource: VOICE | MANUAL | DEVICE
+// AlertSeverity: INFO | WARNING | CRITICAL
+// PermissionLevel: VIEW_ONLY | VIEW_AND_ALERTS
+
+model User {
+  id           String   @id @default(cuid())
+  phone        String?  @unique
+  email        String?  @unique
+  passwordHash String?
+  role         String   @default("PATIENT") // Role enum
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  profile  Profile?
+  metrics  HealthMetric[]
+  thresholds MetricThreshold[]
+
+  // Patient -> caregivers who watch them
+  caregiverLinks CaregiverLink[] @relation("PatientLinks")
+  // Caregiver -> patients they watch
+  patientLinks   CaregiverLink[] @relation("CaregiverLinks")
+  // Patient -> invite codes they've generated
+  caregiverInvites CaregiverInvite[] @relation("PatientInvites")
+
+  alerts    Alert[]
+  auditLogs AuditLog[]
+}
+
+model Profile {
+  id                String  @id @default(cuid())
+  userId            String  @unique
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  displayName       String
+  language          String  @default("en")
+  fontSizeScale     Float   @default(1.0)   // multiplier applied to base rem
+  highContrast      Boolean @default(false)
+  voiceOnlyMode     Boolean @default(false)
+  onboardingDone    Boolean @default(false)
+}
+
+model HealthMetric {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type        String   // MetricType enum
+  // Storing as JSON-ish flexible value because BP is "120/80" while weight is a single number.
+  valuePrimary   Float
+  valueSecondary Float?     // e.g. diastolic for blood pressure
+  unit        String
+  source      String   @default("MANUAL") // MetricSource enum
+  rawVoiceTranscript String?   // kept for audit/debugging of voice parsing
+  recordedAt  DateTime @default(now())
+  createdAt   DateTime @default(now())
+
+  @@index([userId, type, recordedAt])
+}
+
+model MetricThreshold {
+  id         String  @id @default(cuid())
+  userId     String
+  user       User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type       String  // MetricType enum
+  lowMin     Float?
+  normalMin  Float
+  normalMax  Float
+  highMax    Float?
+  source     String  @default("default") // "default" | "clinician"
+
+  @@unique([userId, type])
+}
+
+model CaregiverInvite {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  patientId String
+  patient   User     @relation("PatientInvites", fields: [patientId], references: [id], onDelete: Cascade)
+  usedAt    DateTime?
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model CaregiverLink {
+  id              String   @id @default(cuid())
+  patientId       String
+  patient         User     @relation("PatientLinks", fields: [patientId], references: [id], onDelete: Cascade)
+  caregiverId     String
+  caregiver       User     @relation("CaregiverLinks", fields: [caregiverId], references: [id], onDelete: Cascade)
+  permissionLevel String   @default("VIEW_ONLY") // PermissionLevel enum
+  acceptedAt      DateTime?
+  createdAt       DateTime @default(now())
+
+  @@unique([patientId, caregiverId])
+}
+
+model Alert {
+  id          String   @id @default(cuid())
+  userId      String   // the patient this alert is about
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  metricId    String?
+  severity    String   // AlertSeverity enum: INFO | WARNING | CRITICAL
+  message     String
+  acknowledgedAt DateTime?
+  createdAt   DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String   // actor
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  action    String   // e.g. "metric.create", "metric.view", "caregiver.link"
+  targetId  String?
+  metadata  String?  // JSON string
+  createdAt DateTime @default(now())
+}

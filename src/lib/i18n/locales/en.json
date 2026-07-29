@@ -1,0 +1,118 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "logUpdate": "Log Update",
+    "history": "History",
+    "settings": "Settings",
+    "signOut": "Sign out",
+    "myPatients": "My Patients",
+    "alerts": "Alerts"
+  },
+  "dashboard": {
+    "greeting": "Hi {{name}} 👋",
+    "logButton": "Log a health update",
+    "noReadings": "No health updates yet.",
+    "noReadingsHint": "Tap \"Log a health update\" above to record your first one — by voice or by typing."
+  },
+  "logMetric": {
+    "title": "Log a health update",
+    "speakSection": "Speak your update",
+    "orTypeIn": "or type it in",
+    "voiceHelpLink": "Having trouble with voice? Tap here to type instead",
+    "saved": "{{label}} saved."
+  },
+  "history": {
+    "title": "Your history",
+    "filterAll": "All",
+    "noEntries": "No entries yet for this filter.",
+    "loggedByVoice": "Logged by voice",
+    "loggedManually": "Logged manually"
+  },
+  "settings": {
+    "title": "Settings",
+    "saved": "Saved",
+    "textSize": "Text size",
+    "textNormal": "Normal",
+    "textLarge": "Large",
+    "textXL": "Extra Large",
+    "highContrast": "High contrast",
+    "on": "On",
+    "off": "Off",
+    "voiceOnly": "Voice-only mode",
+    "inviteTitle": "Invite a family member",
+    "inviteHint": "Generate a code and share it with someone you trust so they can see your health updates.",
+    "generateCode": "Generate invite code",
+    "generating": "Generating…",
+    "inviteShareHint": "Share this code:",
+    "inviteExpiry": "Valid for 7 days"
+  },
+  "metrics": {
+    "BLOOD_PRESSURE": "Blood Pressure",
+    "BLOOD_SUGAR": "Blood Sugar",
+    "WEIGHT": "Weight",
+    "HEART_RATE": "Heart Rate",
+    "TEMPERATURE": "Temperature",
+    "OXYGEN_SATURATION": "Oxygen Level",
+    "MOOD": "Mood",
+    "MEDICATION_TAKEN": "Medication"
+  },
+  "auth": {
+    "loginTitle": "Welcome back",
+    "loginSubtitle": "Sign in to see your health dashboard.",
+    "identifierLabel": "Email or phone number",
+    "passwordLabel": "Password",
+    "signIn": "Sign in",
+    "signingIn": "Signing in…",
+    "loginError": "That email/phone or password didn't match. Please try again.",
+    "noAccount": "New here?",
+    "createAccount": "Create an account",
+    "registerTitle": "Create your account",
+    "registerSubtitle": "It only takes a minute.",
+    "yourName": "Your name",
+    "passwordHint": "Password (8+ characters)",
+    "iAm": "I am a…",
+    "patient": "Patient",
+    "caregiver": "Caregiver",
+    "creating": "Creating account…",
+    "alreadyHave": "Already have an account?",
+    "signInLink": "Sign in"
+  },
+  "offline": {
+    "banner": "You're offline. Your entries are saved and will send once you're back online.",
+    "pendingSingular": "{{count}} entry is waiting to sync.",
+    "pendingPlural": "{{count}} entries are waiting to sync.",
+    "syncNow": "Sync now",
+    "title": "You're offline",
+    "message": "This page hasn't been saved for offline use yet. Your dashboard and any health updates you've already logged are still safe. Please reconnect to the internet to view this page."
+  },
+  "onboarding": {
+    "textSizeQuestion": "How would you like text to look?",
+    "textSizeSpoken": "How would you like text to look? Choose normal, large, or extra large.",
+    "contrastQuestion": "Would high-contrast colors help you see the screen better?",
+    "contrastSpoken": "Would high contrast colors help you see the screen better?",
+    "voiceQuestion": "Would you prefer to use voice for everything, instead of typing?",
+    "voiceSpoken": "Would you prefer to use voice for everything, instead of typing?",
+    "yes": "Yes, please",
+    "no": "No, this is fine",
+    "voiceYes": "Yes, voice only",
+    "voiceNo": "No, let me type too",
+    "readAloud": "🔊 Read this aloud",
+    "changeHint": "You can change any of this later in Settings."
+  },
+  "caregiver": {
+    "title": "Your patients",
+    "noPatients": "No patients connected yet.",
+    "noPatientsHint": "Use the form below to connect to someone you care for.",
+    "lastUpdate": "Last update {{date}}",
+    "noUpdates": "No updates yet",
+    "alert": "alert",
+    "alerts": "alerts",
+    "connectTitle": "Enter the code your patient gave you",
+    "connectHint": "Ask them to open Settings on their dashboard and read you the 6-character code.",
+    "connecting": "Connecting…",
+    "connect": "Connect",
+    "alertsTitle": "Alerts",
+    "noAlerts": "No active alerts. Everything looks fine right now.",
+    "markSeen": "Mark seen"
+  }
+}

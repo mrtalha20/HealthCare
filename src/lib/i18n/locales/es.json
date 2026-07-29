@@ -1,0 +1,118 @@
+{
+  "nav": {
+    "dashboard": "Inicio",
+    "logUpdate": "Registrar",
+    "history": "Historial",
+    "settings": "Configuración",
+    "signOut": "Cerrar sesión",
+    "myPatients": "Mis pacientes",
+    "alerts": "Alertas"
+  },
+  "dashboard": {
+    "greeting": "Hola {{name}} 👋",
+    "logButton": "Registrar actualización de salud",
+    "noReadings": "Aún no hay actualizaciones de salud.",
+    "noReadingsHint": "Toca \"Registrar actualización de salud\" para agregar tu primera — por voz o escribiendo."
+  },
+  "logMetric": {
+    "title": "Registrar actualización de salud",
+    "speakSection": "Di tu actualización",
+    "orTypeIn": "o escríbelo aquí",
+    "voiceHelpLink": "¿Tienes problemas con la voz? Toca aquí para escribir",
+    "saved": "{{label}} guardado."
+  },
+  "history": {
+    "title": "Tu historial",
+    "filterAll": "Todos",
+    "noEntries": "No hay entradas para este filtro.",
+    "loggedByVoice": "Registrado por voz",
+    "loggedManually": "Registrado manualmente"
+  },
+  "settings": {
+    "title": "Configuración",
+    "saved": "Guardado",
+    "textSize": "Tamaño de texto",
+    "textNormal": "Normal",
+    "textLarge": "Grande",
+    "textXL": "Muy grande",
+    "highContrast": "Alto contraste",
+    "on": "Sí",
+    "off": "No",
+    "voiceOnly": "Modo solo voz",
+    "inviteTitle": "Invitar a un familiar",
+    "inviteHint": "Genera un código y compártelo con alguien de confianza para que pueda ver tus actualizaciones de salud.",
+    "generateCode": "Generar código de invitación",
+    "generating": "Generando…",
+    "inviteShareHint": "Comparte este código:",
+    "inviteExpiry": "Válido por 7 días"
+  },
+  "metrics": {
+    "BLOOD_PRESSURE": "Presión Arterial",
+    "BLOOD_SUGAR": "Azúcar en Sangre",
+    "WEIGHT": "Peso",
+    "HEART_RATE": "Frecuencia Cardíaca",
+    "TEMPERATURE": "Temperatura",
+    "OXYGEN_SATURATION": "Nivel de Oxígeno",
+    "MOOD": "Estado de Ánimo",
+    "MEDICATION_TAKEN": "Medicación"
+  },
+  "auth": {
+    "loginTitle": "Bienvenido de vuelta",
+    "loginSubtitle": "Inicia sesión para ver tu panel de salud.",
+    "identifierLabel": "Correo electrónico o teléfono",
+    "passwordLabel": "Contraseña",
+    "signIn": "Iniciar sesión",
+    "signingIn": "Iniciando sesión…",
+    "loginError": "El correo/teléfono o contraseña no coincide. Inténtalo de nuevo.",
+    "noAccount": "¿Eres nuevo?",
+    "createAccount": "Crear una cuenta",
+    "registerTitle": "Crea tu cuenta",
+    "registerSubtitle": "Solo toma un minuto.",
+    "yourName": "Tu nombre",
+    "passwordHint": "Contraseña (8+ caracteres)",
+    "iAm": "Soy…",
+    "patient": "Paciente",
+    "caregiver": "Cuidador",
+    "creating": "Creando cuenta…",
+    "alreadyHave": "¿Ya tienes una cuenta?",
+    "signInLink": "Inicia sesión"
+  },
+  "offline": {
+    "banner": "Estás sin conexión. Tus entradas están guardadas y se enviarán cuando vuelvas a estar en línea.",
+    "pendingSingular": "{{count}} entrada esperando sincronización.",
+    "pendingPlural": "{{count}} entradas esperando sincronización.",
+    "syncNow": "Sincronizar ahora",
+    "title": "Estás sin conexión",
+    "message": "Esta página no se ha guardado para uso sin conexión. Tu panel y las actualizaciones de salud que ya registraste están seguras. Conéctate a internet para ver esta página."
+  },
+  "onboarding": {
+    "textSizeQuestion": "¿Cómo te gustaría ver el texto?",
+    "textSizeSpoken": "¿Cómo te gustaría ver el texto? Elige normal, grande o muy grande.",
+    "contrastQuestion": "¿Te ayudaría el alto contraste para ver mejor la pantalla?",
+    "contrastSpoken": "¿Te ayudaría el alto contraste para ver mejor la pantalla?",
+    "voiceQuestion": "¿Prefieres usar la voz para todo, en vez de escribir?",
+    "voiceSpoken": "¿Prefieres usar la voz para todo, en vez de escribir?",
+    "yes": "Sí, por favor",
+    "no": "No, así está bien",
+    "voiceYes": "Sí, solo voz",
+    "voiceNo": "No, prefiero también escribir",
+    "readAloud": "🔊 Leer en voz alta",
+    "changeHint": "Puedes cambiar esto más tarde en Configuración."
+  },
+  "caregiver": {
+    "title": "Tus pacientes",
+    "noPatients": "Aún no hay pacientes conectados.",
+    "noPatientsHint": "Usa el formulario de abajo para conectarte con alguien a quien cuidas.",
+    "lastUpdate": "Última actualización {{date}}",
+    "noUpdates": "Sin actualizaciones",
+    "alert": "alerta",
+    "alerts": "alertas",
+    "connectTitle": "Ingresa el código que te dio tu paciente",
+    "connectHint": "Pídeles que abran Configuración en su panel y te lean el código de 6 caracteres.",
+    "connecting": "Conectando…",
+    "connect": "Conectar",
+    "alertsTitle": "Alertas",
+    "noAlerts": "Sin alertas activas. Todo parece estar bien.",
+    "markSeen": "Marcar como vista"
+  }
+}

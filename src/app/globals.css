@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-scale: 1;
+}
+
+html {
+  /* Base font-size is overridden inline per-user in layout.tsx based on
+     their saved fontSizeScale preference (18px * scale). This 18px is
+     just the fallback for logged-out pages like /login. */
+  font-size: 18px;
+}
+
+body {
+  @apply bg-white text-gray-900;
+}
+
+/* High-contrast theme, toggled via a class on <html> set server-side in
+   layout.tsx from the user's saved profile.highContrast preference.
+   Covers the surfaces actually used across the app's Tailwind classes —
+   extend this list as new bg-
+   border-* utilities get introduced. */
+html.high-contrast {
+  @apply bg-black text-white;
+}
+
+html.high-contrast body,
+html.high-contrast .bg-white,
+html.high-contrast .bg-gray-50 {
+  background-color: #000 !important;
+  color: #fff !important;
+}
+
+html.high-contrast .border-gray-200,
+html.high-contrast .border-gray-300,
+html.high-contrast .border-2 {
+  border-color: #fff !important;
+}
+
+html.high-contrast .text-gray-500,
+html.high-contrast .text-gray-600,
+html.high-contrast .text-gray-700 {
+  color: #e5e5e5 !important;
+}
+
+html.high-contrast a,
+html.high-contrast .text-blue-700 {
+  color: #66b3ff !important;
+}
+
+/* Visible focus ring everywhere — never rely on browser default alone */
+:focus-visible {
+  outline: 3px solid #1d4ed8;
+  outline-offset: 2px;
+}
